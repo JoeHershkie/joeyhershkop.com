@@ -62,7 +62,7 @@
 #section("Technical Projects")
 #project("ParkKing — Toronto Curb Parking App (getparkking.com)", "Python, GeoPandas, Shapely, SQLite, Swift, SwiftUI, MapKit, Kotlin", bullets: (
   [Shipped a free iPhone app on the App Store that shows, for any curb in Toronto and any time of day, whether parking is allowed, using the City's parking bylaws; an Android version is in development.],
-  [Built the Python data pipeline that parses ambiguous bylaw text, resolves it against the City's street network, and projects rules onto curb geometry, with provenance, failure codes, and regression tests. The current release ships about 82,000 curb features in a bundled SQLite database with a spatial index, so lookups work offline.],
+  [Built the Python data pipeline that turns ambiguous bylaw text into a tested map of about 82,000 curbs, small enough to answer offline on a phone.],
   [Added ticket-derived signals from seven years of City ticket data: paid-curb labels, stop-zone sizing, and per-block ticket-risk estimates.],
 ))
 #project("HoverBot — Vision-Based Navigation System", "Python, OpenCV, NumPy, threading", bullets: (
