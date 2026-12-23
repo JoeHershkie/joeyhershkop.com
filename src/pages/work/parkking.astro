@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 <BaseLayout 
   title="Case Study: ParkKing — Joey Hershkop" 
-  description="How I turned Toronto's legal parking bylaws and seven years of ticket data into ParkKing, a free iPhone app that shows whether you can park at any curb."
+  description="How I turned Toronto's parking bylaws into ParkKing, a free iPhone app that shows whether you can park at any curb."
   image="/images/parkking/og.jpg"
 >
   <a href="/work/" class="back-link">&larr; Back to all projects</a>
@@ -13,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <header class="case-study-header">
       <h1>ParkKing: Turning Toronto's Parking Bylaws Into a Live Curb Map</h1>
       <p class="case-study-meta">
-        Solo project &bull; Python (data pipeline), Swift and SwiftUI (iPhone), Kotlin (Android, in development)
+        Solo project &bull; Python, Swift and SwiftUI (iPhone), Kotlin (Android, in development)
       </p>
       <div class="work-links">
         <a href="https://getparkking.com" target="_blank" rel="noopener noreferrer">getparkking.com &rarr;</a>
@@ -54,59 +54,40 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
       <h2>The Problem</h2>
       <p>
-        The City of Toronto publishes parking restrictions as open data, but each one is recorded as descriptive legal prose rather than coordinates:
+        The City of Toronto publishes its parking rules as legal sentences, not as a map:
       </p>
-      
+
       <blockquote>
         <p>"A point 59 metres north of Elm Avenue and Spadina Road"</p>
       </blockquote>
 
       <p>
-        To know whether you can park on a specific curb at 2:30 PM on a Tuesday, you have to parse that text, resolve the street names and intersections against the City's road network, place the rule on the right side of the right block, and reconcile bylaws that overlap. Then it all has to answer in a moment, on a phone, with a weak signal.
+        To know whether you can park at one curb at 2:30 PM on a Tuesday, you'd have to find the right sentences, work out which stretch of which side of the street they mean, and settle what happens where they overlap. Then the answer has to arrive in a moment, on a phone, with a weak signal.
       </p>
 
       <h2>What I Built</h2>
       <ul>
-        <li><strong>Data pipeline.</strong> An installable Python package using GeoPandas and Shapely. It parses freeform bylaw text into structured schedules, walks the Toronto Centreline street graph to resolve intersections, projects spans onto physical road-edge polygons, and exports a versioned, hash-pinned SQLite release with a spatial index. The current release carries about 82,000 curb features.</li>
-        <li><strong>iPhone app.</strong> A native SwiftUI and MapKit app with no third-party dependencies. It opens the bundled database read-only, answers viewport and tap queries through an R-tree index, and evaluates the verdict for the time and length of stay you choose, entirely on the device. It's live on the App Store and free.</li>
-        <li><strong>Android app.</strong> A Kotlin and Jetpack Compose port of the same verdict engine, in development, with the pure-logic core tested on the JVM.</li>
-        <li><strong>Product site.</strong> <a href="https://getparkking.com" target="_blank" rel="noopener noreferrer" class="text-link">getparkking.com</a>, a static site on Cloudflare Pages with a small Worker for snow-route status.</li>
+        <li><strong>The curb map.</strong> About 82,000 mapped curbs, built from the City's open data and rebuilt as the rules change.</li>
+        <li><strong>The iPhone app.</strong> A native SwiftUI and MapKit app with no third-party dependencies. Pick a curb, a time and a length of stay, and it says whether you can park. The answer is worked out on the phone. It's free on the App Store.</li>
+        <li><strong>The Android app.</strong> The same answers in a native Kotlin and Jetpack Compose app, in development.</li>
+        <li><strong>The website.</strong> <a href="https://getparkking.com" target="_blank" rel="noopener noreferrer" class="text-link">getparkking.com</a>, with guides to Toronto's parking rules.</li>
       </ul>
 
-      <h2>The Interesting Engineering</h2>
-
-      <h3>1. Legal Prose &rarr; Typed Rules</h3>
+      <h2>What Made It Hard</h2>
       <p>
-        Free-text descriptions vary widely across decades of municipal amendments. An ordered pattern-matching engine classifies them into typed rules. Anything it can't place goes to a failure ledger with the stage and reason, rather than being dropped, so each round of fixes starts from the biggest class of failures.
+        The bylaws were written over decades, for people and not for software. Many can be read more than one way, and a wrong reading can cost someone a ticket. Most of the work was deciding what each one means on the street, and saying "check the signs" where the answer isn't certain.
       </p>
-
-      <h3>2. Local Graph-Walking and Curb Projection</h3>
       <p>
-        The pipeline runs on local copies of the City's street and intersection data instead of calling a geocoding API. It finds the intersecting street nodes, measures metric offsets along the centreline, and projects the span onto the physical curb, falling back to calibrated parallel offsets where the road-edge data is missing.
-      </p>
-
-      <h3>3. Overlapping Bylaws</h3>
-      <p>
-        A block can carry a rush-hour no-parking rule and a metered-parking rule at once. The pipeline splits overlapping rules into non-overlapping pieces that each remember every rule behind them, so the app can apply precedence without hiding a conflicting restriction.
-      </p>
-
-      <h3>4. Ticket Data as a Second Source of Truth</h3>
-      <p>
-        Seven years of City parking-ticket data tells me where enforcement and the map disagree. It labels likely paid curbs, sizes TTC stop zones, flags curbs where officers enforce a rule the map doesn't have, and powers an "how often is this block ticketed" estimate. The iPhone app replays real tickets through its own verdict engine to count the cases where it would have wrongly said parking was allowed.
-      </p>
-
-      <h3>5. One Rule Engine, Several Languages</h3>
-      <p>
-        Schedules involve Ontario statutory holidays, seasonal rules and overnight windows. The logic has to behave the same in Python, Swift and Kotlin, so it's checked against shared fixtures, with golden-file regression tests and CI around the pipeline.
+        Being wrong has a price, so every release of the map is tested before a driver sees it, and one that gets noticeably more curbs wrong than the last is held back. The iPhone and Android apps are checked against the same set of answers, so they can't drift apart.
       </p>
 
       <div class="callout-box">
-        <p><strong>A note on accuracy:</strong> ParkKing is a guide, not legal advice. Signs on the street win, and the app says so. The ticket-based checks are how I measure where the map is still wrong.</p>
+        <p><strong>A note on accuracy:</strong> ParkKing is a guide, not legal advice. Signs on the street win, and the app says so.</p>
       </div>
 
-      <h2>Key Takeaways</h2>
+      <h2>What I Learned</h2>
       <p>
-        Treating a side project like production software paid off: a failure ledger, golden tests, versioned data releases and a second data source to audit the first. The hardest part wasn't drawing lines on a map. It was making a deterministic, checkable system out of ambiguous legal text.
+        Drawing lines on a map was the easy part. The hard part was turning ambiguous legal text into answers people can rely on, and knowing when not to give one.
       </p>
     </div>
   </article>

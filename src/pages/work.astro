@@ -18,7 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         An end-to-end system that turns Toronto's parking bylaws, written as legal prose, into curb-level rules and a free iPhone app that answers "can I park here?" for any time you choose, with no network needed:
       </p>
       <ul class="work-subcomponents">
-        <li><strong>Data pipeline</strong>: Python, GeoPandas and Shapely. Parses bylaw text for schedules and street spans, resolves them against the City's street network, and projects them onto physical curbs. A release carries about 82,000 curb features, plus ticket-derived paid-curb labels and ticket-risk estimates.</li>
+        <li><strong>Curb map</strong>: Python. Turns the City's parking bylaws into about 82,000 mapped curbs, tested before every release.</li>
         <li><strong>iPhone app</strong>: Native SwiftUI and MapKit with no third-party dependencies. A bundled SQLite database with a spatial index and an on-device verdict engine. Live on the App Store.</li>
         <li><strong>Android app</strong>: A Kotlin and Jetpack Compose port of the same verdict engine, in development.</li>
       </ul>
