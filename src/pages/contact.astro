@@ -2,45 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout 
-  title="Contact — Joey Hershkop" 
-  description="Get in touch with Joey Hershkop via email, GitHub, LinkedIn, Substack, or Bandcamp."
->
-  <h1>Contact</h1>
-  <p class="lead-text">
-    Feel free to reach out regarding engineering opportunities, collaborations, music inquiries, or just to connect.
-  </p>
-
-  <p class="contact-primary">
-    <span class="contact-label">Email</span>
-    <a href="mailto:jhershkop@gmail.com">jhershkop@gmail.com</a>
-  </p>
-
-  <h2 class="contact-elsewhere">Elsewhere</h2>
-  <ul class="contact-directory">
-    <li class="contact-row">
-      <span class="contact-label">Location</span>
-      <span class="contact-value">Toronto, ON</span>
-    </li>
-    <li class="contact-row">
-      <span class="contact-label">Resume</span>
-      <span class="contact-value"><a href="/resume.pdf">Download PDF &rarr;</a></span>
-    </li>
-    <li class="contact-row">
-      <span class="contact-label">GitHub</span>
-      <span class="contact-value"><a href="https://github.com/JoeHershkie" target="_blank" rel="noopener noreferrer">github.com/JoeHershkie &rarr;</a></span>
-    </li>
-    <li class="contact-row">
-      <span class="contact-label">LinkedIn</span>
-      <span class="contact-value"><a href="https://linkedin.com/in/jhershkop" target="_blank" rel="noopener noreferrer">linkedin.com/in/jhershkop &rarr;</a></span>
-    </li>
-    <li class="contact-row">
-      <span class="contact-label">Substack</span>
-      <span class="contact-value"><a href="https://joeyhershkop.substack.com" target="_blank" rel="noopener noreferrer">joeyhershkop.substack.com &rarr;</a></span>
-    </li>
-    <li class="contact-row">
-      <span class="contact-label">Bandcamp</span>
-      <span class="contact-value"><a href="https://joeyhershkop.bandcamp.com" target="_blank" rel="noopener noreferrer">joeyhershkop.bandcamp.com &rarr;</a></span>
-    </li>
+<BaseLayout title="Contact — Joey Hershkop" description="How to reach Joey Hershkop.">
+  <h1 class="visually-hidden">Contact</h1>
+  <ul>
+    <li><a href="mailto:jhershkop@gmail.com">jhershkop@gmail.com</a></li>
+    <li><a href="https://github.com/JoeHershkie">GitHub</a></li>
+    <li><a href="https://linkedin.com/in/jhershkop">LinkedIn</a></li>
+    <li><a href="https://joeyhershkop.substack.com">Substack</a></li>
+    <li><a href="https://joeyhershkop.bandcamp.com">Bandcamp</a></li>
   </ul>
 </BaseLayout>

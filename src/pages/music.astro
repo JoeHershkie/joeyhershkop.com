@@ -2,24 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout 
-  title="Music — Joey Hershkop" 
-  description="Music by Joey Hershkop."
->
-  <h1>Music</h1>
-
-  <section class="music-showcase" aria-labelledby="track-heading">
-    <div class="music-card">
-      <h2 id="track-heading">Precipice of Something Great</h2>
-      <p class="track-meta">Single &bull; Joey Hershkop</p>
-      
-      <audio controls preload="metadata" src="/audio/precipice-of-something-great.mp3">
-        <p>Your browser does not support the audio element. You can <a href="/audio/precipice-of-something-great.mp3" download>download the audio file directly</a>.</p>
-      </audio>
-
-      <div class="music-links">
-        <a href="https://joeyhershkop.bandcamp.com" target="_blank" rel="noopener noreferrer">Bandcamp &rarr;</a>
-      </div>
-    </div>
-  </section>
+<BaseLayout title="Music — Joey Hershkop" description="Music by Joey Hershkop.">
+  <h1>Precipice of Something Great</h1>
+  <audio controls preload="metadata" src="/audio/precipice-of-something-great.mp3" aria-label="Precipice of Something Great"></audio>
+  <p><a href="https://joeyhershkop.bandcamp.com">Bandcamp</a></p>
 </BaseLayout>
