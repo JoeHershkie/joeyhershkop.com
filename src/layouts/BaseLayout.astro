@@ -8,7 +8,9 @@ interface Props {
 
 const { title = 'Joey Hershkop', description } = Astro.props;
 const url = Astro.url.href;
-const isHome = Astro.url.pathname === '/';
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
 ---
 
 <!DOCTYPE html>
@@ -36,6 +38,16 @@ const isHome = Astro.url.pathname === '/';
   {isHome
     ? <h1 class="site-name">Joey Hershkop</h1>
     : <p class="site-name"><a href="/">Joey Hershkop</a></p>}
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="/work/" aria-current={current('/work/')}>Work</a></li>
+      <li><a href="https://getparkking.com">ParkKing</a></li>
+      <li><a href="/music/" aria-current={current('/music/')}>Music</a></li>
+      <li><a href="/blog/" aria-current={current('/blog/')}>Blog</a></li>
+      <li><a href="/resume.pdf">Resume</a></li>
+      <li><a href="/contact/" aria-current={current('/contact/')}>Contact</a></li>
+    </ul>
+  </nav>
   <main>
     <slot />
   </main>
